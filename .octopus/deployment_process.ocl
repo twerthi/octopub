@@ -100,7 +100,7 @@ step "mysql-create-database-if-not-exists" {
             createPort = "#{MySQL.Server.Port}"
             createUsername = "#{MySQL.Database.Admin.Username}"
             createUserPassword = "#{Octopus.Action[Get database password].Output.SA_PASSWORD}"
-            createUseSSL = "True"
+            createUseSSL = "False"
             mysqlAdditionalParameters = "AllowPublicKeyRetrieval=True"
             mySqlAuthenticationMethod = "usernamepassword"
             Octopus.Action.Template.Id = "ActionTemplates-555"
