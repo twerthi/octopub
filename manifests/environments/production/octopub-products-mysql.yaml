@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: productservice
-          image: index.docker.io/twerthi/octopub-products-microservice-mysql:2026.11.04.181
+          image: index.docker.io/twerthi/octopub-products-microservice-mysql:2026.11.11.192
           ports:
             - name: http-product
               containerPort: 8083
@@ -25,7 +25,7 @@ spec:
                   name: database-credentials
                   key: database-password
             - name: DATABASE_HOSTNAME
-              value: "192.168.1.64"
+              value: "192.168.1.63"
             - name: DATABASE_PORT
               value: "30002"
             - name: DATABASE_NAME
