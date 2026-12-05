@@ -1,0 +1,43 @@
+name: Create feature branch
+permissions:
+  contents: write
+on:
+  workflow_dispatch:
+    inputs:
+      branch_name:
+        description: 'Name of the feature branch (and kustomize overlay folder) to create'
+        required: true
+        default: 'MyNewFeature'
+
+jobs:
+  create-feature-branch:
+    #runs-on: ubuntu-latest
+    runs-on: self-hosted
+    env:
+      BRANCH_NAME: ${{ github.event.inputs.branch_name }}
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Create branch
+        run: |
+          if git ls-remote --exit-code --heads origin "$BRANCH_NAME" > /dev/null; then
+            echo "::error::Branch '$BRANCH_NAME' already exists on origin. Delete it and run again."
+            exit 1
+          fi
+          git checkout -b "$BRANCH_NAME"
+
+      - name: Copy Development overlay to new folder
+        run: |
+          mkdir -p "kustomize/envs/$BRANCH_NAME"
+          cp kustomize/envs/Development/* "kustomize/envs/$BRANCH_NAME/"
+
+      - name: Commit and push branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "kustomize/envs/$BRANCH_NAME"
+          git commit -m "Add Kustomize overlay for $BRANCH_NAME"
+          git push origin "$BRANCH_NAME"
