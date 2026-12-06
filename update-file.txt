@@ -1,5 +1,2 @@
 # This file is meant to be something that an automated process can make changes to so that commits can happen.
-Stared menacingly at the void against my better judgment
-Blamed production for the last time
-Stared menacingly at gravity against my better judgment
-Convinced production until it worked
+Politely asked the sprint board with a spoon
