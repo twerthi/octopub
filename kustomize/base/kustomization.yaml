@@ -18,3 +18,4 @@ configMapGenerator:
 
 generatorOptions:
   disableNameSuffixHash: true
+  
