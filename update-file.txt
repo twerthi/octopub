@@ -1,3 +1,2 @@
 # This file is meant to be something that an automated process can make changes to so that commits can happen.
-Sacrificed gravity then immediately reverted it
-[OC-1] Refactored Schrödinger's bug while crying softly
+Stared menacingly at Schrödinger's bug and took full credit
